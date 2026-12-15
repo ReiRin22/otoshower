@@ -6,23 +6,15 @@
 <title>Otoshower</title>
 <meta name="description" content="曲から、鍵盤が光って音符が降るピアノ動画を作る Windows アプリ。">
 <style>
+  /* はちみつの背景は暗いので、OS のテーマに関係なく暗めの配色に固定する */
   :root{
-    --bg:#fbfbfd; --fg:#1a1a1f; --muted:#5b5b66; --card:#ffffff; --line:#e6e6ee;
-    --accent:#6b4df6; --accent-fg:#ffffff; --shadow:0 1px 2px rgba(20,20,40,.06),0 8px 24px rgba(20,20,40,.08);
-  }
-  :root:not([data-theme="light"]){ @media (prefers-color-scheme:dark){
-    :root{} } }
-  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-    --bg:#0f0f14; --fg:#f2f2f7; --muted:#a2a2b0; --card:#17171f; --line:#262633;
-    --accent:#9b86ff; --accent-fg:#14131c; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
-  }}
-  :root[data-theme="dark"]{
-    --bg:#0f0f14; --fg:#f2f2f7; --muted:#a2a2b0; --card:#17171f; --line:#262633;
-    --accent:#9b86ff; --accent-fg:#14131c; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+    --bg:#140a03; --fg:#fff4e0; --muted:#e2c9a0; --card:rgba(32,17,6,.72); --line:rgba(255,190,90,.22);
+    --accent:#ffb53d; --accent-fg:#2a1503; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.5);
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{background:var(--bg);color:var(--fg);
+  body{background:var(--bg) url("honey.jpg") center top/cover no-repeat fixed;color:var(--fg);
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
     line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:860px;margin:0 auto;padding:0 16px}
@@ -50,6 +42,14 @@
     border-radius:12px;padding:14px 16px;color:var(--muted);font-size:.92rem;margin-top:14px}
   footer{color:var(--muted);text-align:center;padding:48px 16px;font-size:.85rem}
   a{color:var(--accent)}
+  h1{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .lead,.sub{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .card,.note{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  code{color:var(--fg)}
+  /* スマホでは fixed の背景が重い・崩れるので、小さい画像を普通に敷く */
+  @media (max-width:700px){
+    body{background:var(--bg) url("honey-sm.jpg") center top/170% auto no-repeat}
+  }
 </style>
 </head>
 <body>
