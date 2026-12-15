@@ -47,52 +47,43 @@
   footer{color:var(--muted);text-align:center;padding:48px 16px;font-size:.85rem}
   a{color:var(--accent)}
 
-  /* ---- 飛ぶハチ ---- */
+  /* ---- 飛ぶハチ（アプリのはちみつステージと同じ 3DCG のハチ。bee.webp は 12 コマの羽ばたき） ---- */
   .bees{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .bee{position:absolute;left:0;top:0;width:44px;height:44px;offset-rotate:auto;
-    filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));animation:fly linear infinite}
-  .bee svg{width:100%;height:100%;display:block;transform:rotate(90deg)}
-  .bee .wing{transform-origin:50% 100%;animation:flap .07s ease-in-out infinite alternate}
-  .bee .wing.r{animation-delay:.035s}
-  .bee.b1{offset-path:path("M -80 220 C 240 60, 420 380, 760 200 S 1280 120, 1700 300");animation-duration:16s}
-  .bee.b2{offset-path:path("M 1700 520 C 1300 640, 1100 300, 760 460 S 260 640, -80 420");animation-duration:21s;animation-delay:-7s;width:36px;height:36px}
-  .bee.b3{offset-path:path("M 300 -80 C 180 200, 620 300, 520 520 S 900 900, 1200 1000");animation-duration:26s;animation-delay:-3s;width:30px;height:30px}
-  .bee.b4{offset-path:path("M -80 700 C 300 560, 520 820, 900 640 S 1400 520, 1700 160");animation-duration:19s;animation-delay:-12s;width:38px;height:38px}
+  .bee{position:absolute;left:0;top:0;width:84px;height:84px;offset-rotate:0deg;
+    animation:fly linear infinite}
+  .bee .body{width:100%;height:100%;animation:bob 1.3s ease-in-out infinite alternate;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.5)) drop-shadow(0 0 10px rgba(255,176,60,.35))}
+  .bee.left .body{scale:-1 1}            /* 右から左へ飛ぶハチは向きを反転 */
+  .bee .frame{width:100%;height:100%;overflow:hidden}
+  .bee .strip{width:1200%;height:100%;background:url("bee.webp") 0 0/100% 100% no-repeat;
+    animation:wings .135s steps(12) infinite}
+  .bee.b1{offset-path:path("M -120 230 C 240 70, 420 380, 760 210 S 1280 130, 1760 300");animation-duration:17s}
+  .bee.b2{offset-path:path("M 1760 540 C 1300 650, 1100 310, 760 470 S 260 650, -120 430");animation-duration:22s;animation-delay:-8s;width:66px;height:66px}
+  .bee.b3{offset-path:path("M -120 120 C 380 40, 700 260, 1000 120 S 1500 60, 1760 140");animation-duration:28s;animation-delay:-15s;width:54px;height:54px}
+  .bee.b4{offset-path:path("M 1760 760 C 1400 600, 1000 860, 700 660 S 200 520, -120 700");animation-duration:20s;animation-delay:-3s;width:72px;height:72px}
   @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
-  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+  @keyframes wings{to{transform:translateX(-100%)}}
+  @keyframes bob{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(6px) rotate(5deg)}}
   @media (prefers-reduced-motion:reduce){ .bees{display:none} }
 
   /* スマホでは fixed の背景が重い・崩れるので、小さい画像を普通に敷き、ハチは少なめに */
   @media (max-width:700px){
     body{background:var(--bg) url("honey-sm.jpg") center top/170% auto no-repeat}
     .bee.b3,.bee.b4{display:none}
-    .bee{width:30px;height:30px}
+    .bee{width:56px;height:56px}
   }
 </style>
 </head>
 <body>
 <!-- 飛ぶハチ（飾り。読み上げ対象外） -->
 <div class="bees" aria-hidden="true">
-  <template id="bee-tpl">
-    <svg viewBox="0 0 64 64">
-      <ellipse class="wing l" cx="22" cy="20" rx="11" ry="15" fill="rgba(235,245,255,.75)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
-      <ellipse class="wing r" cx="42" cy="20" rx="11" ry="15" fill="rgba(235,245,255,.75)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
-      <ellipse cx="32" cy="38" rx="15" ry="18" fill="#ffc21f"/>
-      <path d="M17.5 33h29M16.5 41h31M19 49h26" stroke="#2a1503" stroke-width="5" stroke-linecap="round"/>
-      <path d="M32 56l-3 6h6z" fill="#2a1503"/>
-      <circle cx="32" cy="18" r="8" fill="#2a1503"/>
-      <circle cx="29" cy="16" r="1.6" fill="#fff"/><circle cx="35" cy="16" r="1.6" fill="#fff"/>
-      <path d="M29 11 C27 5, 23 4, 21 5 M35 11 C37 5, 41 4, 43 5" stroke="#2a1503" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-    </svg>
-  </template>
-  <div class="bee b1"></div><div class="bee b2"></div><div class="bee b3"></div><div class="bee b4"></div>
+  <div class="bee b1"></div><div class="bee b2 left"></div><div class="bee b3"></div><div class="bee b4 left"></div>
 </div>
 <script>
-  // 同じハチの絵を 4 匹に配る（HTML を短くするため）
-  (function(){
-    var t = document.getElementById("bee-tpl");
-    document.querySelectorAll(".bee").forEach(function(b){ b.appendChild(t.content.cloneNode(true)); });
-  })();
+  // 4 匹に同じ中身（羽ばたきのコマ送り）を入れる。羽ばたきの位相は少しずつずらす
+  document.querySelectorAll(".bee").forEach(function(b, i){
+    b.innerHTML = '<div class="body"><div class="frame"><div class="strip" style="animation-delay:-' + (i * 0.04) + 's"></div></div></div>';
+  });
 </script>
 
 <header>
