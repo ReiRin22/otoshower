@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otoshower プライバシーポリシー</title>
+<meta name="description" content="Otoshower のプライバシーポリシー / Privacy Policy">
+<style>
+  :root{--bg:#fbfbfd;--fg:#1a1a1f;--muted:#5b5b66;--card:#ffffff;--line:#e6e6ee;--accent:#6b4df6}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f14;--fg:#f2f2f7;--muted:#a2a2b0;--card:#17171f;--line:#262633;--accent:#9b86ff}}
+  :root[data-theme="dark"]{--bg:#0f0f14;--fg:#f2f2f7;--muted:#a2a2b0;--card:#17171f;--line:#262633;--accent:#9b86ff}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--fg);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+  .logo{font-weight:800;text-decoration:none;color:var(--fg)}
+  h1{font-size:1.8rem;margin:.6em 0 .2em}
+  h2{font-size:1.2rem;margin:2em 0 .4em;padding-top:.6em;border-top:1px solid var(--line)}
+  p,li{color:var(--fg)}
+  .muted{color:var(--muted);font-size:.92rem}
+  table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:.5em .6em;text-align:left;vertical-align:top}
+  th{background:var(--card)}
+  a{color:var(--accent)}
+  nav{margin-top:.4em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="logo" href="./">Otoshower</a>
+<nav class="muted"><a href="#ja">日本語</a> · <a href="#en">English</a></nav>
+
+<section id="ja">
+<h1>プライバシーポリシー</h1>
+<p class="muted">最終更新日: 2026年12月15日</p>
+
+<p>Otoshower（以下「本アプリ」）は、音源から鍵盤が光り音符が降ってくるピアノ動画を作る Windows アプリです。本アプリの開発者（rinrei、以下「開発者」）は、利用者の情報を次のとおり取り扱います。</p>
+
+<h2>1. 開発者が集める情報</h2>
+<p>開発者は、本アプリを通じて利用者の個人情報を集めません。本アプリには、利用状況の分析・広告・トラッキングの仕組みはありません。読み込んだ曲・作った動画・設定は、利用者の PC の中に保存され、開発者に送られることはありません。</p>
+
+<h2>2. PC の中に保存する情報</h2>
+<ul>
+<li>曲のプロジェクト（音源・MIDI・動画など）: ドキュメントの Otoshower フォルダ</li>
+<li>設定・ライセンス・AI 連携の API キー: <code>%APPDATA%\Otoshower</code>（API キーとライセンスの確認結果は Windows の DPAPI で暗号化）</li>
+<li>モデル・キャッシュ・追加の部品: <code>%LOCALAPPDATA%\Otoshower</code></li>
+</ul>
+<p>ダウンロードした部品・モデル・キャッシュは、本アプリの設定画面から消せます（作品と設定は残ります）。</p>
+
+<h2>3. 利用者の操作で外部のサービスに送られる情報</h2>
+<p>次の機能を使ったときだけ、必要な情報がそれぞれのサービスに直接送られます。開発者のサーバーは経由しません。各サービスでの扱いは、それぞれのプライバシーポリシーに従います。</p>
+<table>
+<tr><th>機能</th><th>送り先</th><th>送る情報</th></tr>
+<tr><td>Plus のライセンス登録・確認</td><td>Gumroad</td><td>ライセンスキーと商品 ID（購入時のメールアドレスなどは本アプリからは送りません）</td></tr>
+<tr><td>AI 相談（設定 → AI で接続したときだけ）</td><td>Anthropic（Claude）または OpenAI（ChatGPT）</td><td>利用者が書いた依頼文、曲の音符・設定・解析結果（テキスト）、利用者が添付した画像。曲の音声そのものは送りません。利用者自身のアカウントまたは API キーで送ります</td></tr>
+<tr><td>更新の確認</td><td>GitHub</td><td>本アプリの最新版の問い合わせ（個人を特定する情報は送りません）</td></tr>
+<tr><td>初回のセットアップ・モデルのダウンロード</td><td>PyPI・PyTorch・GitHub・Zenodo など</td><td>必要な部品のダウンロード要求（個人を特定する情報は送りません）</td></tr>
+<tr><td>スマホから操作する機能</td><td>同じネットワークの利用者のスマホ</td><td>曲の一覧・進み具合（PC とスマホの間だけで、インターネットには送りません）</td></tr>
+</table>
+
+<h2>4. 第三者への提供</h2>
+<p>開発者は、利用者の情報を第三者に販売・提供しません。</p>
+
+<h2>5. 子どもの利用</h2>
+<p>本アプリは、子どもから意図的に個人情報を集めることはありません。</p>
+
+<h2>6. このポリシーの変更</h2>
+<p>内容を変えるときは、このページを更新し、最終更新日を変えます。</p>
+
+<h2>7. お問い合わせ</h2>
+<p>このポリシーについてのお問い合わせは、<a href="https://github.com/ReiRin22/otoshower/issues">GitHub の Issues</a> からお願いします。</p>
+</section>
+
+<section id="en">
+<h1>Privacy Policy</h1>
+<p class="muted">Last updated: December 15, 2026</p>
+
+<p>Otoshower (the "App") is a Windows app that turns songs into piano videos with glowing keys and falling notes. The developer of the App (rinrei, the "Developer") handles user information as described below.</p>
+
+<h2>1. Information the Developer collects</h2>
+<p>The Developer does not collect personal information through the App. The App contains no analytics, advertising or tracking. Songs you load, videos you make and your settings are stored on your PC and are never sent to the Developer.</p>
+
+<h2>2. Information stored on your PC</h2>
+<ul>
+<li>Song projects (audio, MIDI, videos, etc.): the Otoshower folder in your Documents</li>
+<li>Settings, licenses and AI API keys: <code>%APPDATA%\Otoshower</code> (API keys and license check results are encrypted with Windows DPAPI)</li>
+<li>Models, caches and additional components: <code>%LOCALAPPDATA%\Otoshower</code></li>
+</ul>
+<p>Downloaded components, models and caches can be deleted from the App's settings (your projects and settings are kept).</p>
+
+<h2>3. Information sent to external services when you use certain features</h2>
+<p>Only when you use the features below is the necessary information sent directly to the respective service, not through any server of the Developer. Each service handles it under its own privacy policy.</p>
+<table>
+<tr><th>Feature</th><th>Sent to</th><th>Information</th></tr>
+<tr><td>Registering / checking a Plus license</td><td>Gumroad</td><td>The license key and product ID (the App does not send your purchase email or similar)</td></tr>
+<tr><td>AI assistant (only when connected under Settings → AI)</td><td>Anthropic (Claude) or OpenAI (ChatGPT)</td><td>Your request text, the song's notes, settings and analysis (as text), and images you attach. The song's audio itself is not sent. Sent with your own account or API key</td></tr>
+<tr><td>Update check</td><td>GitHub</td><td>A request for the latest version (no personally identifiable information)</td></tr>
+<tr><td>First-run setup and model downloads</td><td>PyPI, PyTorch, GitHub, Zenodo, etc.</td><td>Download requests for required components (no personally identifiable information)</td></tr>
+<tr><td>Phone remote control</td><td>Your phone on the same network</td><td>Song list and progress (only between your PC and phone, not over the internet)</td></tr>
+</table>
+
+<h2>4. Sharing with third parties</h2>
+<p>The Developer does not sell or share your information with third parties.</p>
+
+<h2>5. Children</h2>
+<p>The App does not knowingly collect personal information from children.</p>
+
+<h2>6. Changes to this policy</h2>
+<p>If this policy changes, this page and its "Last updated" date will be updated.</p>
+
+<h2>7. Contact</h2>
+<p>For questions about this policy, please use <a href="https://github.com/ReiRin22/otoshower/issues">GitHub Issues</a>.</p>
+</section>
+</div>
+</body>
+</html>
