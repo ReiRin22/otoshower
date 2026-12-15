@@ -1,28 +1,29 @@
 # Otoshower
 
 曲を読み込むと、鍵盤が光って音符が降ってくるピアノ演奏動画を作る Windows アプリです。
-これは**配布用のリポジトリ**です（リリースと紹介ページのみ。ソースは非公開）。
+Any song → falling-notes piano video, automatically.
 
-## ダウンロード
+このリポジトリは**紹介ページ（GitHub Pages）とプライバシーポリシー**のためのものです。
+アプリのファイル（インストーラやパッケージ）はここには置きません。ソースは非公開です。
 
-最新版のインストーラはこちら:
+## 入手方法
 
-**[⬇ 最新版をダウンロード](https://github.com/ReiRin22/otoshower/releases/latest)**
+**[Microsoft Store で入手](https://apps.microsoft.com/detail/9NDL7LFR9ZVG)**（Windows 10 / 11・64bit・無料）
 
-すべての版は [Releases](https://github.com/ReiRin22/otoshower/releases) から。
+アップデートも Microsoft Store から自動で届きます。
 
 ## 使い方
 
-1. `Otoshower-Setup.exe` を実行します（Windows 10 / 11・64bit）。
-2. 最後に「必要な環境をセットアップする」にチェックを入れたまま進めます
-   （初回のみ・数分・ネット接続が必要）。
-3. デスクトップの **Otoshower** から起動し、曲を読み込みます。
+1. Microsoft Store の製品ページから「入手」を押してインストールします。
+2. スタートメニューの **Otoshower** から起動します。
+   初回だけ、必要な部品とモデル（約 5GB）を自動で用意します（数分・ネット接続が必要）。
+3. 曲（音声・動画・MIDI）を画面にドロップして、動画を書き出します。
 
-初回セットアップで、お使いの GPU に合わせた実行環境とモデル（約 5GB）を用意します。
-
-> 現在はまだコード署名をしていないため、ダウンロードや起動時に Windows の
-> SmartScreen / Smart App Control の警告が出ることがあります。
+無料プランで同時に作業できる曲は 3 件までです（アーカイブすれば入れ替えられます）。
+ブラック MIDI 風・縦動画の切り出しなどは Plus プランで使えます。
 
 ## リンク
 
-- 紹介ページ: https://reirin22.github.io/otoshower/ （GitHub Pages を有効化後）
+- 紹介ページ: https://reirin22.github.io/otoshower/
+- プライバシーポリシー: https://reirin22.github.io/otoshower/privacy.html
+- X: https://x.com/otoshower ／ YouTube: https://www.youtube.com/@otoshower ／ TikTok: https://www.tiktok.com/@otoshower

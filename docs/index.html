@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otoshower</title>
-<meta name="description" content="曲から、鍵盤が光って音符が降るピアノ動画を作る Windows アプリ。">
+<meta name="description" content="曲を入れるだけで、鍵盤が光って音符が降るピアノ動画を作る Windows アプリ。Microsoft Store で無料。">
 <style>
   /* はちみつの背景は暗いので、OS のテーマに関係なく暗めの配色に固定する */
   :root{
@@ -16,19 +16,21 @@
   html,body{margin:0}
   body{background:var(--bg) url("honey.jpg") center top/cover no-repeat fixed;color:var(--fg);
     font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
   header{text-align:center;padding:72px 16px 40px}
   .logo{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
   .logo .dot{width:.7em;height:.7em;border-radius:50%;background:var(--accent)}
-  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:.6em 0 .2em;letter-spacing:-.01em}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:.6em 0 .2em;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
   .lead{color:var(--muted);font-size:1.1rem;max-width:34em;margin:.4em auto 0}
+  .lead,.sub{text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .cta{margin:34px 0 10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:12px;
     font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .08s ease}
   .btn:active{transform:translateY(1px)}
   .btn-primary{background:var(--accent);color:var(--accent-fg);box-shadow:var(--shadow)}
   .btn-ghost{background:var(--card);color:var(--fg);border-color:var(--line)}
+  .btn svg{width:1.1em;height:1.1em}
   .sub{color:var(--muted);font-size:.9rem;margin-top:.3rem}
   section{padding:28px 0}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
@@ -38,34 +40,74 @@
   h2{font-size:1.4rem;margin:0 0 .2em}
   ol{color:var(--muted);padding-left:1.2em}
   ol li{margin:.4em 0}
+  ol b{color:var(--fg)}
   .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
     border-radius:12px;padding:14px 16px;color:var(--muted);font-size:.92rem;margin-top:14px}
+  .card,.note{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   footer{color:var(--muted);text-align:center;padding:48px 16px;font-size:.85rem}
   a{color:var(--accent)}
-  h1{text-shadow:0 2px 18px rgba(0,0,0,.6)}
-  .lead,.sub{text-shadow:0 1px 8px rgba(0,0,0,.7)}
-  .card,.note{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  code{color:var(--fg)}
-  /* スマホでは fixed の背景が重い・崩れるので、小さい画像を普通に敷く */
+
+  /* ---- 飛ぶハチ ---- */
+  .bees{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bee{position:absolute;left:0;top:0;width:44px;height:44px;offset-rotate:auto;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));animation:fly linear infinite}
+  .bee svg{width:100%;height:100%;display:block;transform:rotate(90deg)}
+  .bee .wing{transform-origin:50% 100%;animation:flap .07s ease-in-out infinite alternate}
+  .bee .wing.r{animation-delay:.035s}
+  .bee.b1{offset-path:path("M -80 220 C 240 60, 420 380, 760 200 S 1280 120, 1700 300");animation-duration:16s}
+  .bee.b2{offset-path:path("M 1700 520 C 1300 640, 1100 300, 760 460 S 260 640, -80 420");animation-duration:21s;animation-delay:-7s;width:36px;height:36px}
+  .bee.b3{offset-path:path("M 300 -80 C 180 200, 620 300, 520 520 S 900 900, 1200 1000");animation-duration:26s;animation-delay:-3s;width:30px;height:30px}
+  .bee.b4{offset-path:path("M -80 700 C 300 560, 520 820, 900 640 S 1400 520, 1700 160");animation-duration:19s;animation-delay:-12s;width:38px;height:38px}
+  @keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+  @keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+  @media (prefers-reduced-motion:reduce){ .bees{display:none} }
+
+  /* スマホでは fixed の背景が重い・崩れるので、小さい画像を普通に敷き、ハチは少なめに */
   @media (max-width:700px){
     body{background:var(--bg) url("honey-sm.jpg") center top/170% auto no-repeat}
+    .bee.b3,.bee.b4{display:none}
+    .bee{width:30px;height:30px}
   }
 </style>
 </head>
 <body>
+<!-- 飛ぶハチ（飾り。読み上げ対象外） -->
+<div class="bees" aria-hidden="true">
+  <template id="bee-tpl">
+    <svg viewBox="0 0 64 64">
+      <ellipse class="wing l" cx="22" cy="20" rx="11" ry="15" fill="rgba(235,245,255,.75)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
+      <ellipse class="wing r" cx="42" cy="20" rx="11" ry="15" fill="rgba(235,245,255,.75)" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
+      <ellipse cx="32" cy="38" rx="15" ry="18" fill="#ffc21f"/>
+      <path d="M17.5 33h29M16.5 41h31M19 49h26" stroke="#2a1503" stroke-width="5" stroke-linecap="round"/>
+      <path d="M32 56l-3 6h6z" fill="#2a1503"/>
+      <circle cx="32" cy="18" r="8" fill="#2a1503"/>
+      <circle cx="29" cy="16" r="1.6" fill="#fff"/><circle cx="35" cy="16" r="1.6" fill="#fff"/>
+      <path d="M29 11 C27 5, 23 4, 21 5 M35 11 C37 5, 41 4, 43 5" stroke="#2a1503" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <div class="bee b1"></div><div class="bee b2"></div><div class="bee b3"></div><div class="bee b4"></div>
+</div>
+<script>
+  // 同じハチの絵を 4 匹に配る（HTML を短くするため）
+  (function(){
+    var t = document.getElementById("bee-tpl");
+    document.querySelectorAll(".bee").forEach(function(b){ b.appendChild(t.content.cloneNode(true)); });
+  })();
+</script>
+
 <header>
   <div class="wrap">
     <span class="logo"><span class="dot"></span>Otoshower</span>
     <h1>曲が、降るピアノ動画になる。</h1>
     <p class="lead">音源を読み込むだけで、鍵盤が光り、音符が降ってくるピアノ演奏動画を作る Windows アプリ。</p>
     <div class="cta">
-      <!-- 配布用リポジトリの「最新リリースの Otoshower-Setup.exe」へ常にリンク -->
-      <a class="btn btn-primary" href="https://github.com/ReiRin22/otoshower/releases/latest">
-        ⬇ ダウンロード（Windows）
+      <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NDL7LFR9ZVG">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+        Microsoft Store で入手
       </a>
-      <a class="btn btn-ghost" href="https://github.com/ReiRin22/otoshower/releases">すべてのバージョン</a>
+      <a class="btn btn-ghost" href="#how">使い方</a>
     </div>
-    <div class="sub">Windows 10 / 11（64bit）・無料</div>
+    <div class="sub">Windows 10 / 11（64bit）・無料（一部の機能は Plus プラン）</div>
   </div>
 </header>
 
@@ -73,27 +115,27 @@
   <section>
     <div class="grid">
       <div class="card"><h3>曲から自動で</h3><p>ボーカルや楽器を分けて主旋律を取り出し、両手のピアノアレンジに起こします。</p></div>
-      <div class="card"><h3>降ってくる音符</h3><p>よくある「落ちてくる音符」の縦・横画面の動画を書き出せます。</p></div>
+      <div class="card"><h3>降ってくる音符</h3><p>よくある「落ちてくる音符」の縦・横画面の動画を書き出せます。はちみつなどのステージも選べます。</p></div>
       <div class="card"><h3>GPU を自動判定</h3><p>お使いの GPU に合わせて最適な設定を選びます。GPU が無くても動きます。</p></div>
     </div>
   </section>
 
-  <section>
+  <section id="how">
     <h2>使い方</h2>
     <ol>
-      <li><b>ダウンロード</b>して <code>Otoshower-Setup.exe</code> を実行します。</li>
-      <li>最後に「必要な環境をセットアップする」にチェックを入れたまま進めます（数分・ネット接続が必要）。</li>
-      <li>デスクトップの <b>Otoshower</b> から起動し、曲を読み込みます。</li>
+      <li><b>Microsoft Store</b> の製品ページから「入手」を押してインストールします。</li>
+      <li>スタートメニューの <b>Otoshower</b> から起動します。初回だけ、必要な部品とモデル（約 5GB）を自動で用意します（数分・ネット接続が必要）。</li>
+      <li>曲（音声・動画・MIDI）を画面にドロップして、動画を書き出します。</li>
     </ol>
     <div class="note">
-      初回セットアップで、お使いの GPU に合った PyTorch とモデル（約 5GB）を用意します。
-      ダウンロード時に SmartScreen の警告が出ることがあります（現在は未署名のため）。
+      アップデートは Microsoft Store から自動で届きます。<br>
+      無料プランで同時に作業できる曲は 3 件までです（アーカイブすれば入れ替えられます）。ブラック MIDI 風・縦動画の切り出しなどは Plus プランで使えます。
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  Otoshower · <a href="https://github.com/ReiRin22/otoshower">GitHub</a> · <a href="privacy.html">プライバシーポリシー</a>
+  Otoshower · <a href="https://apps.microsoft.com/detail/9NDL7LFR9ZVG">Microsoft Store</a> · <a href="https://x.com/otoshower">X</a> · <a href="https://www.youtube.com/@otoshower">YouTube</a> · <a href="https://www.tiktok.com/@otoshower">TikTok</a> · <a href="privacy.html">プライバシーポリシー</a>
 </footer>
 </body>
 </html>
