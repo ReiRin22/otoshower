@@ -26,4 +26,4 @@ Any song → falling-notes piano video, automatically.
 
 - 紹介ページ: https://reirin22.github.io/otoshower/
 - プライバシーポリシー: https://reirin22.github.io/otoshower/privacy.html
-- X: https://x.com/otoshower ／ YouTube: https://www.youtube.com/@otoshower ／ TikTok: https://www.tiktok.com/@otoshower
+- X: https://x.com/otoshower ／ YouTube: https://www.youtube.com/@otoshower ／ TikTok: https://www.tiktok.com/@otoshower ／ Instagram: https://www.instagram.com/otoshower.app/
